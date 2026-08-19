@@ -1,0 +1,102 @@
+/* Flipkart Style Banner Carousel */
+.banner-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  height: 280px;
+  margin: 10px auto;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  background-color: #f1f3f6;
+}
+
+.banner-inner {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+.banner-slide {
+  min-width: 100%;
+  height: 100%;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #333;
+  border: none;
+  width: 40px;
+  height: 80px;
+  cursor: pointer;
+  font-size: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+  transition: background-color 0.3s ease;
+  z-index: 2;
+}
+
+.banner-btn:hover {
+  background-color: #fff;
+}
+
+.prev-btn {
+  left: 0;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.next-btn {
+  right: 0;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.banner-indicators {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.indicator.active {
+  background-color: #fff;
+  width: 20px;
+  border-radius: 5px;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .banner-carousel {
+    height: 350px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .banner-carousel {
+    height: 400px;
+  }
+}

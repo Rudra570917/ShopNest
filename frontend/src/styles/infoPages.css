@@ -1,0 +1,134 @@
+.info-page-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.info-card {
+    background-color: #fff;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    padding: 40px;
+    margin-bottom: 20px;
+}
+
+.info-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #212121;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.info-content {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #565656;
+}
+
+.info-content h2 {
+    font-size: 18px;
+    color: #212121;
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+.info-content h3 {
+    font-size: 16px;
+    color: #212121;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.info-content p {
+    margin-bottom: 16px;
+}
+
+.info-content ul {
+    margin-bottom: 16px;
+    padding-left: 24px;
+}
+
+.info-content li {
+    margin-bottom: 8px;
+}
+
+/* FAQ Specific Styles */
+.faq-item {
+    margin-bottom: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.faq-question {
+    background-color: #f9f9f9;
+    padding: 16px 20px;
+    font-weight: 500;
+    color: #212121;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.faq-question:hover {
+    background-color: #f1f1f1;
+}
+
+.faq-answer {
+    padding: 20px;
+    background-color: #fff;
+    border-top: 1px solid #e0e0e0;
+    color: #565656;
+    line-height: 1.5;
+}
+
+/* Contact Specific Styles */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 600px;
+    margin-top: 24px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #2874f0;
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact-submit {
+    background-color: #fb641b;
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    align-self: flex-start;
+}
+
+.contact-submit:hover {
+    background-color: #f35b11;
+}

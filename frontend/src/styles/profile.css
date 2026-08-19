@@ -1,0 +1,243 @@
+.profile-container {
+  padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 70vh;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.profile-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #212121;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+/* Sidebar Cards */
+.profile-sidebar-card {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,0.1);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.profile-user-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-avatar {
+  width: 50px;
+  height: 50px;
+  background-color: #2874f0;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.profile-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.profile-email {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+/* Main Content Cards */
+.profile-main-card {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,0.1);
+  padding: 24px;
+}
+
+.profile-section-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Order Card Container */
+.order-card-container {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.order-card-header {
+  background: #f8f9fa;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #e0e0e0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.order-info-left, .order-info-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  color: #555;
+}
+
+.order-info-right {
+  font-weight: 500;
+}
+
+.order-id-text {
+  color: #878787;
+  font-size: 14px;
+}
+
+.order-total-price {
+  color: #212121;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.order-status-badge {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-delivered {
+  background-color: #e5f6e5;
+  color: #166534;
+}
+
+.status-processing {
+  background-color: #fff4e5;
+  color: #b45309;
+}
+
+.status-shipped {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.status-pending {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.status-cancelled {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.status-payment-failed {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.order-date {
+  color: #878787;
+}
+
+.order-card-body {
+  padding: 0;
+}
+
+.order-item-row {
+  display: flex;
+  padding: 24px;
+  border-bottom: 1px solid #f0f0f0;
+  align-items: flex-start;
+  gap: 24px;
+}
+.order-item-row:last-child {
+  border-bottom: none;
+}
+
+.order-item-image-wrapper {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  background: #f9f9f9;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.order-item-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.order-item-details {
+  flex: 1;
+}
+
+.order-item-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #212121;
+  margin: 0 0 8px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.order-item-qty {
+  font-size: 14px;
+  color: #878787;
+  margin: 0;
+}
+
+.order-item-price {
+  font-size: 18px;
+  font-weight: 600;
+  color: #212121;
+  width: 120px;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .order-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .order-item-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .order-item-price {
+    width: auto;
+    text-align: left;
+  }
+}
