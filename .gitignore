@@ -1,0 +1,17 @@
+# Environment variables
+.env
+
+# Dependencies
+node_modules/
+
+# Logs
+logs
+*.log
+debug.log*
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
