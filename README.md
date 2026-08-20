@@ -23,7 +23,7 @@ ShopNest is a fully functional, full-stack E-Commerce web application built usin
 - **Axios**: Handling HTTP requests to the backend API.
 - **React Toastify**: For beautiful toast notifications.
 - **React Icons**: Scalable vector icons.
-- **CSS**: Custom styling for responsive layouts.
+- **Tailwind CSS**: Custom styling for responsive layouts.
 
 ### Backend
 - **Node.js & Express.js**: Server-side runtime and framework.
@@ -34,6 +34,6 @@ ShopNest is a fully functional, full-stack E-Commerce web application built usin
 - **Multer**: Middleware for handling multipart/form-data (image uploads).
 - **Nodemailer**: Module for sending emails.
 
-## 👨‍💻 Contributor
+## Contributor
 
 Contributed by **Rudra Bhavsar**
