@@ -33,7 +33,7 @@ const Home = () => {
       </div>
 
       <div className="container" id="products">
-        <h2 style={{ marginTop: '40px', marginBottom: '20px' }}>
+        <h2 style={{ marginTop: '40px', marginBottom: '20px', textAlign: 'center' }}>
           Latest Products
         </h2>
         {isLoading ? (
@@ -49,7 +49,7 @@ const Home = () => {
                 </div>
               ))}
             </div>
-            <div style={{ textAlign: 'center', marginTop: '30px', marginBottom: '40px' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '30px', marginBottom: '40px' }}>
               <Link to="/shop" className="btn btn-primary" style={{ padding: '10px 30px', fontSize: '16px' }}>
                 View All Products
               </Link>

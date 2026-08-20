@@ -52,8 +52,8 @@ const createRazorpayOrder = async (req, res) => {
       });
     }
 
-    // Add delivery fee (e.g. $40 if total < $499)
-    const deliveryFee = serverTotal >= 499 ? 0 : 40;
+    // Add delivery fee (e.g. $5 if total < $499)
+    const deliveryFee = serverTotal >= 499 ? 0 : 5;
     const finalTotal = serverTotal + deliveryFee;
 
     // Apply USD to INR conversion rate for Razorpay gateway
@@ -144,7 +144,7 @@ const verifyAndPlaceOrder = async (req, res) => {
       finalItems.push({
         productId: product._id,
         name: product.name,
-        image: product.imageUrls || "",
+        image: product.imageUrls || product.imageUrl || product.image || "https://via.placeholder.com/150",
         quantity: qty,
         price: product.price
       });
@@ -156,11 +156,14 @@ const verifyAndPlaceOrder = async (req, res) => {
       return res.status(400).json({ message: "Incomplete shipping address" });
     }
 
+    const deliveryFee = serverTotal >= 499 ? 0 : 5;
+    const finalTotal = serverTotal + deliveryFee;
+
     // Create confirmed order
     const order = await Order.create({
       user: req.user._id,
       items: finalItems,
-      totalAmount: serverTotal,
+      totalAmount: finalTotal,
       address: {
         fullName,
         phone,
@@ -215,10 +218,20 @@ const verifyAndPlaceOrder = async (req, res) => {
                 <th style="padding:12px;text-align:right;border-bottom:2px solid #ddd;">Amount</th>
               </tr></thead>
               <tbody>${itemsHTML}</tbody>
-              <tfoot><tr style="background:#f8f9fa;">
-                <td colspan="2" style="padding:12px;text-align:right;font-weight:700;font-size:16px;">Total:</td>
-                <td style="padding:12px;text-align:right;font-weight:700;font-size:16px;color:#2874f0;">$${serverTotal.toFixed(2)}</td>
-              </tr></tfoot>
+              <tfoot>
+                <tr style="background:#f8f9fa;">
+                  <td colspan="2" style="padding:12px;text-align:right;font-weight:600;font-size:14px;color:#555;">Subtotal:</td>
+                  <td style="padding:12px;text-align:right;font-weight:600;font-size:14px;color:#555;">$${serverTotal.toFixed(2)}</td>
+                </tr>
+                <tr style="background:#f8f9fa;">
+                  <td colspan="2" style="padding:12px;text-align:right;font-weight:600;font-size:14px;color:#555;">Delivery:</td>
+                  <td style="padding:12px;text-align:right;font-weight:600;font-size:14px;color:#555;">$${deliveryFee.toFixed(2)}</td>
+                </tr>
+                <tr style="background:#f8f9fa;">
+                  <td colspan="2" style="padding:12px;text-align:right;font-weight:700;font-size:16px;">Final Total:</td>
+                  <td style="padding:12px;text-align:right;font-weight:700;font-size:16px;color:#2874f0;">$${finalTotal.toFixed(2)}</td>
+                </tr>
+              </tfoot>
             </table>
             <div style="background:#f8f9fa;padding:16px;border-radius:8px;border-left:4px solid #2874f0;">
               <strong>Shipping to:</strong><br/>

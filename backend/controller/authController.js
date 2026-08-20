@@ -166,6 +166,7 @@ const loginUser = async (req, res) => {
         email: user.email,
         token: generateToken(user._id),
         role: user.role,
+        address: user.address,
       });
     } else {
       res.status(400).json({ message: "Invalid email or password" });
@@ -186,4 +187,34 @@ const getUsers = async (req, res) => {
   }
 };
 
-module.exports = { registerUser, verifyOtp, loginUser, getUsers };
+const updateUserProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    user.address = {
+      mobile: req.body.mobile || user.address?.mobile,
+      street: req.body.street || user.address?.street,
+      city: req.body.city || user.address?.city,
+      state: req.body.state || user.address?.state,
+    };
+
+    const updatedUser = await user.save();
+
+    res.json({
+      _id: updatedUser._id,
+      name: updatedUser.name,
+      email: updatedUser.email,
+      role: updatedUser.role,
+      address: updatedUser.address,
+      token: generateToken(updatedUser._id)
+    });
+  } catch (error) {
+    console.error("Update profile error:", error.message);
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
+
+module.exports = { registerUser, verifyOtp, loginUser, getUsers, updateUserProfile };

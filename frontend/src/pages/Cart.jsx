@@ -7,6 +7,7 @@ import '../styles/cart.css';
 
 const Cart = () => {
   const { items } = useSelector((state) => state.cart);
+  const { user } = useSelector((state) => state.auth);
   const dispatch = useDispatch();
   const totalItems = useSelector(selectTotalCartCount);
   const navigate = useNavigate();
@@ -21,7 +22,7 @@ const Cart = () => {
     0
   );
   
-  const deliveryFee = totalAmount >= 499 || totalAmount === 0 ? 0 : 40;
+  const deliveryFee = totalAmount >= 499 || totalAmount === 0 ? 0 : 5;
   const finalTotal = totalAmount + deliveryFee;
 
   const handleRemove = (id, name) => {
@@ -34,16 +35,27 @@ const Cart = () => {
     dispatch(updateQuantity({ id, quantity: Number(qty) }));
   };
 
+  const handlePlaceOrder = () => {
+    if (!user) {
+      toast.warning('Please login to place an order');
+      navigate('/login');
+    } else {
+      navigate('/checkout');
+    }
+  };
+
   return (
     <div className="cart-container">
       {items.length === 0 ? (
         <div className="empty-cart-card">
           <img src="https://rukminim2.flixcart.com/www/800/800/promos/16/05/2019/d438a32e-765a-4d8b-b4a6-520b560971e8.png?q=90" alt="Empty Cart" />
           <h3>Missing Cart items?</h3>
-          <p style={{color: '#878787', fontSize: '14px', marginBottom: '24px'}}>Login to see the items you added previously</p>
-          <Link to="/login" className="btn-place-order" style={{padding: '12px 72px'}}>
-            Login
-          </Link>
+          <p style={{color: '#878787', fontSize: '14px', marginBottom: '24px'}}>Add some items to your cart to proceed.</p>
+          <div style={{ textAlign: 'center', width: '100%' }}>
+            <Link to="/" className="btn-place-order" style={{padding: '12px 72px', display: 'inline-block'}}>
+              Go to Shop
+            </Link>
+          </div>
         </div>
       ) : (
         <>
@@ -108,10 +120,10 @@ const Cart = () => {
             ))}
             
             {/* Proceed to checkout Footer attached to left column */}
-            <div className="cart-checkout-footer">
-              <Link to="/checkout" className="btn-place-order">
+            <div className="cart-checkout-footer" style={{ display: 'flex', justifyContent: 'center' }}>
+              <button onClick={handlePlaceOrder} className="btn-place-order" style={{ border: 'none', cursor: 'pointer', outline: 'none' }}>
                 PLACE ORDER
-              </Link>
+              </button>
             </div>
           </div>
 
@@ -141,7 +153,7 @@ const Cart = () => {
               </div>
               {deliveryFee === 0 && (
                 <div className="summary-savings">
-                  You will save $40 on this order
+                  You will save $5 on this order
                 </div>
               )}
             </div>

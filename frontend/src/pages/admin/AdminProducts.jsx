@@ -10,6 +10,7 @@ const AdminProducts = () => {
   const [showForm, setShowForm] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [editingId, setEditingId] = useState(null);
+  const [viewingReviews, setViewingReviews] = useState(null); // to store the product whose reviews are being viewed
   
   const [formData, setFormData] = useState({
     name: '',
@@ -163,6 +164,7 @@ const AdminProducts = () => {
                 <th>Price</th>
                 <th>Category</th>
                 <th>Stock</th>
+                <th>Rating</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -187,6 +189,16 @@ const AdminProducts = () => {
                     )}
                   </td>
                   <td>
+                    {product.rating ? (
+                      <div 
+                        style={{ cursor: 'pointer', color: '#2874f0', textDecoration: 'underline' }} 
+                        onClick={() => setViewingReviews(product)}
+                      >
+                        {product.rating.toFixed(1)} ★ ({product.numReviews})
+                      </div>
+                    ) : 'No reviews'}
+                  </td>
+                  <td>
                     <button 
                       className="btn btn-outline" 
                       style={{ padding: '5px 10px', fontSize: '12px', marginRight: '8px' }}
@@ -206,6 +218,33 @@ const AdminProducts = () => {
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {viewingReviews && (
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
+          <div style={{ background: '#fff', padding: '20px', borderRadius: '8px', width: '90%', maxWidth: '600px', maxHeight: '80vh', overflowY: 'auto' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+              <h2 style={{ margin: 0 }}>Reviews for {viewingReviews.name}</h2>
+              <button onClick={() => setViewingReviews(null)} style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer' }}>&times;</button>
+            </div>
+            {(!viewingReviews.reviews || viewingReviews.reviews.length === 0) ? (
+              <p>No reviews found.</p>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+                {viewingReviews.reviews.map(review => (
+                  <div key={review._id} style={{ borderBottom: '1px solid #eee', paddingBottom: '10px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px' }}>
+                      <strong style={{ fontSize: '14px' }}>{review.name}</strong>
+                      <span style={{ fontSize: '12px', color: '#888' }}>{new Date(review.createdAt || Date.now()).toLocaleDateString()}</span>
+                    </div>
+                    <div style={{ color: '#388e3c', fontSize: '14px', marginBottom: '5px' }}>{review.rating} ★</div>
+                    <p style={{ margin: 0, fontSize: '14px' }}>{review.comment}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>

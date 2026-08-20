@@ -46,7 +46,7 @@ const Checkout = () => {
     (acc, item) => acc + (item.price || 0) * (item.quantity || 1),
     0
   );
-  const deliveryFee = subtotal >= 499 ? 0 : 40;
+  const deliveryFee = subtotal >= 499 ? 0 : 5;
   const totalAmount = subtotal + deliveryFee;
 
   const onChange = (e) => {
