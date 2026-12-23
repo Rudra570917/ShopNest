@@ -75,7 +75,7 @@ const ProductDetails = () => {
         </div>
         
         <div className="product-info-col">
-          <h1 className="product-title">{product.name}</h1>
+          <h1 className="product-details-title">{product.name}</h1>
           <div className="product-meta">
             <span className="product-category">{product.category}</span>
           </div>
@@ -83,7 +83,7 @@ const ProductDetails = () => {
           
           <div className="product-price-box">
             <span className="price-label">Price:</span>
-            <span className="price-value">${product.price?.toFixed(2)}</span>
+            <span className="product-details-price">${product.price?.toFixed(2)}</span>
           </div>
 
           <div className="product-status">
